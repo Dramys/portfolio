@@ -1,0 +1,185 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Latice — Raphaël Rouillon</title>
+<meta name="description" content="Latice : un jeu de plateau en Java et JavaFX, réalisé en équipe de quatre dans le cadre du BUT Informatique.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;1,9..144,400&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<header class="back-header wrap">
+  <a class="lnk" href="index.html#latice">← Retour à la bibliothèque</a>
+  <span class="volume">Volume 01 · Rayon I · Projets</span>
+</header>
+
+<main>
+  <section class="desk">
+    <div class="spread">
+      <div class="leaf leaf-left" id="chap-1">
+        <p class="kicker">SAÉ S2.01 · BUT Informatique · 2026</p>
+        <h1>Latice</h1>
+        <p class="subtitle">Un jeu de plateau de tuiles, de l’analyse à l’interface JavaFX.</p>
+        <hr>
+        <div class="text-block">
+          <p class="chapter-label">Chapitre I — Contexte</p>
+          <p class="body">De janvier à mai 2026, notre équipe de quatre a transposé en application Java le jeu de plateau Latice : deux joueurs posent tour à tour des tuiles de couleur et de forme sur un plateau, en respectant des règles de correspondance.</p>
+          <p class="body">Le projet couvre toute la chaîne : analyse, modèle objet, interface console, interface JavaFX et tests.</p>
+        </div>
+        <p class="folio">— 2 —</p>
+      </div>
+
+      <div class="leaf leaf-right center">
+        <div class="board" id="board" role="img" aria-label="Le plateau de 9 par 9 cases de Latice : seize cases Soleil et une case Lune au centre"></div>
+        <p class="caption" style="max-width:380px;text-align:center">Le plateau 9 × 9 tel qu’il est codé : seize cases Soleil, et la case Lune au centre où se pose la première tuile.</p>
+        <p class="folio">— 3 —</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="toc-fiche wrap">
+    <nav class="toc" aria-label="Sommaire">
+      <p class="eyebrow">Sommaire</p>
+      <ol>
+        <li><a href="#chap-1"><span class="num">I</span><span>Contexte</span></a></li>
+        <li><a href="#chap-2"><span class="num">II</span><span>Le jeu, en code</span></a></li>
+        <li><a href="#chap-3"><span class="num">III</span><span>L’analyse</span></a></li>
+        <li><a href="#chap-4"><span class="num">IV</span><span>Tests et bilan</span></a></li>
+      </ol>
+    </nav>
+    <div class="fiche">
+      <p class="eyebrow">Fiche du livre</p>
+      <dl>
+        <div><dt>Cadre</dt><dd>SAÉ S2.01 du BUT Informatique</dd></div>
+        <div><dt>Période</dt><dd>Janvier – mai 2026</dd></div>
+        <div><dt>Équipe</dt><dd>4 personnes</dd></div>
+        <div><dt>Outils</dt><dd>Java 21, JavaFX, Maven, JUnit 5, GitHub</dd></div>
+        <div><dt>Taille</dt><dd>Plus de 1&nbsp;500 lignes de Java</dd></div>
+        <div><dt>Code</dt><dd>Dépôt GitHub privé, accès sur demande</dd></div>
+      </dl>
+    </div>
+  </section>
+
+  <div class="chapters wrap">
+
+    <article class="chapter" id="chap-2">
+      <div class="chapter-text">
+        <span class="roman">II</span>
+        <h2>Le jeu, en code</h2>
+        <p>Les règles du jeu vivent dans le modèle, séparé des deux interfaces. Un arbitre (<em>Referee</em>) distribue les tuiles, tire au sort le premier joueur et compte les points.</p>
+        <ul>
+          <li>72 tuiles : 6 formes × 6 couleurs, en double, réparties en deux pioches de 36.</li>
+          <li>Chaque joueur garde 5 tuiles en main (<em>Rack</em>), rechargée après son coup.</li>
+          <li>La première tuile se pose au centre ; les suivantes touchent une tuile déjà posée.</li>
+          <li>Une tuile doit correspondre à chacune de ses voisines, par la couleur ou par la forme.</li>
+          <li>Chaque tuile rapporte 1 point, +1 sur une case Soleil, +2 sur la case Lune.</li>
+          <li>Le gagnant est celui qui a posé le plus de tuiles, puis celui qui a le plus de points.</li>
+        </ul>
+      </div>
+      <div class="chapter-body">
+        <div>
+          <p class="label-small">La règle de correspondance · Tile.java</p>
+<pre class="code"><code>public boolean matches(Tile tile) {
+    if (this == tile) return true;
+    if (tile == null) return false;
+    return Objects.equals(this.getColor(), tile.getColor())
+        || Objects.equals(this.getShape(), tile.getShape());
+}</code></pre>
+        </div>
+        <div class="callout">
+          <p class="eyebrow">Deux interfaces, un seul modèle</p>
+          <p>Le code est organisé en paquets <em>model</em>, <em>view</em>, <em>controller</em> et <em>console</em>. L’interface JavaFX permet de glisser une tuile de sa main vers une case du plateau : le contrôleur refuse le geste si ce n’est pas le tour du joueur, et c’est l’arbitre qui valide le coup. La même logique alimente un mode console avec menu.</p>
+        </div>
+        <div class="ph ph-16x9" role="img" aria-label="Emplacement de la capture de l’interface JavaFX"><span class="todo">[Capture de l’interface JavaFX]</span></div>
+      </div>
+    </article>
+
+    <article class="chapter" id="chap-3">
+      <div class="chapter-text">
+        <span class="roman">III</span>
+        <h2>L’analyse</h2>
+        <p>Avant d’écrire du code, l’équipe a posé le problème : qui fait quoi, quelles classes, quel vocabulaire commun. Ce dossier est le fil rouge de toute la SAÉ.</p>
+        <dl class="glossary">
+          <div><dt>Tuile</dt><dd>Élément de jeu avec une couleur et une forme.</dd></div>
+          <div><dt>Main (<em>Rack</em>)</dt><dd>Support de 5 tuiles pour un joueur.</dd></div>
+          <div><dt>Case Soleil · case Lune</dt><dd>Cases bonus ; la Lune est la case de départ, au centre.</dd></div>
+          <div><dt>Arbitre</dt><dd>Composant qui valide les coups et distribue les points.</dd></div>
+        </dl>
+      </div>
+      <div class="chapter-body" style="gap:28px">
+        <figure class="figure">
+          <div class="frame white"><img src="assets/usecase.png" width="1449" height="720" alt="Diagramme de cas d’utilisation de Latice : l’arbitre distribue le matériel, tire au sort le premier joueur et valide les mouvements ; les deux utilisateurs démarrent une partie, jouent une tuile, échangent leur main ou passent leur tour."></div>
+          <figcaption>Diagramme de cas d’utilisation : l’arbitre à gauche, les deux joueurs à droite.</figcaption>
+        </figure>
+        <figure class="figure">
+          <div class="frame"><img src="assets/classes.png" width="1388" height="882" alt="Diagramme de classes initial : Game, Board, Cell, Player, Rack, Tile et les énumérations Shape et Color."></div>
+          <figcaption>Diagramme de classes de départ. Le code final y ajoute notamment l’arbitre, <em>Referee</em>.</figcaption>
+        </figure>
+      </div>
+    </article>
+
+    <article class="chapter" id="chap-4">
+      <div class="chapter-text">
+        <span class="roman">IV</span>
+        <h2>Tests et bilan</h2>
+      </div>
+      <div class="chapter-body">
+        <p>Sept tests JUnit 5 protègent les règles essentielles :</p>
+        <ul>
+          <li>la main d’un joueur est bien initialisée ;</li>
+          <li>deux tuiles correspondent par la forme ou par la couleur, pas autrement ;</li>
+          <li>passer son tour laisse la main intacte ;</li>
+          <li>échanger sa main la renouvelle ;</li>
+          <li>une même tuile n’est jamais distribuée deux fois ;</li>
+          <li>la première tuile doit être posée au centre ;</li>
+          <li>l’arbitre calcule correctement les points.</li>
+        </ul>
+        <p class="quote"><span class="todo">[Votre part du travail : quelles classes, quelles fonctionnalités, quel écran ?]</span></p>
+        <p><span class="todo">[Ce que ce projet vous a appris sur le travail à quatre, Git et la qualité du code. Une difficulté rencontrée, et comment l’équipe l’a surmontée.]</span></p>
+      </div>
+    </article>
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <h2>Fin du volume.</h2>
+    <div class="btn-row">
+      <a class="cta" href="index.html#latice">Reposer le livre sur l’étagère</a>
+      <a class="ghost" href="sutom.html">Volume suivant : SUTOM →</a>
+    </div>
+    <p class="copyright">© 2026 Raphaël Rouillon</p>
+  </div>
+</footer>
+
+<script>
+/* Plateau : 1 = case Soleil, 2 = case Lune, 0 = case normale (matrice de Board.java) */
+(function () {
+  var m = [
+    [1,0,0,0,1,0,0,0,1],
+    [0,1,0,0,0,0,0,1,0],
+    [0,0,1,0,0,0,1,0,0],
+    [0,0,0,0,0,0,0,0,0],
+    [1,0,0,0,2,0,0,0,1],
+    [0,0,0,0,0,0,0,0,0],
+    [0,0,1,0,0,0,1,0,0],
+    [0,1,0,0,0,0,0,1,0],
+    [1,0,0,0,1,0,0,0,1]
+  ];
+  var board = document.getElementById('board');
+  m.forEach(function (row) {
+    row.forEach(function (v) {
+      var c = document.createElement('div');
+      if (v === 1) c.className = 'sun';
+      if (v === 2) c.className = 'moon';
+      board.appendChild(c);
+    });
+  });
+})();
+</script>
+</body>
+</html>

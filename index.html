@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Raphaël Rouillon — Portfolio</title>
+<meta name="description" content="Portfolio de Raphaël Rouillon, développeur junior : chaque livre de la bibliothèque est un projet.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;1,9..144,400&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body class="home">
+
+<header class="site-header wrap" id="top">
+  <a class="brand lnk" href="#top">Raphaël Rouillon</a>
+  <nav class="nav" aria-label="Navigation principale">
+    <a class="lnk" href="#rayons">Les rayons</a>
+    <a class="lnk" href="#bibliothecaire">À propos</a>
+    <a class="lnk" href="#emprunter">Contact</a>
+  </nav>
+</header>
+
+<main>
+  <section class="hero wrap">
+    <p class="eyebrow">Portfolio 2026 — Développeur junior</p>
+    <h1>Chaque livre<br>est un projet.</h1>
+    <p class="lede">Étudiant en 2ᵉ année de BUT Informatique à Limoges. Parcourez les rayons, tirez un volume : la couverture se précise sur le pupitre, puis le livre s’ouvre sur son histoire.</p>
+
+    <div class="filters" role="group" aria-label="Filtrer par rayon" id="filters">
+      <span class="filters-label">Rayons</span>
+      <button type="button" class="chip" data-filter="all" aria-pressed="true">Tous</button>
+      <button type="button" class="chip" data-filter="projets" aria-pressed="false">Projets</button>
+      <button type="button" class="chip" data-filter="competences" aria-pressed="false">Compétences BUT</button>
+      <button type="button" class="chip" data-filter="outils" aria-pressed="false">Outils</button>
+    </div>
+  </section>
+
+  <section id="rayons" class="library wrap">
+    <div class="shelves" id="shelves">
+      <noscript><p class="lede">Cette bibliothèque a besoin de JavaScript pour afficher les étagères.</p></noscript>
+    </div>
+
+    <aside class="pupitre" aria-live="polite" aria-label="Pupitre">
+      <p class="eyebrow">Sur le pupitre</p>
+
+      <div class="pupitre-body" id="pupitre-body" hidden>
+        <div class="cover" id="cover">
+          <div class="cover-kicker" id="cover-kicker"></div>
+          <div>
+            <div class="cover-rule" aria-hidden="true"></div>
+            <div class="cover-title" id="cover-title"></div>
+            <div class="cover-rule" aria-hidden="true"></div>
+          </div>
+          <div class="cover-mark" id="cover-mark"></div>
+        </div>
+        <div class="pupitre-text">
+          <h3 id="pupitre-title"></h3>
+          <p class="pupitre-blurb" id="pupitre-blurb"></p>
+          <dl class="pupitre-dl" id="pupitre-rows"></dl>
+        </div>
+        <div class="btn-row">
+          <a class="cta" id="pupitre-cta" href="#" hidden></a>
+          <button type="button" class="ghost" id="put-back">Reposer sur l’étagère</button>
+        </div>
+      </div>
+
+      <div class="pupitre-empty" id="pupitre-empty">
+        <strong>Le pupitre est vide.</strong>
+        <p>Choisissez un livre sur les étagères pour le regarder de plus près.</p>
+      </div>
+    </aside>
+  </section>
+
+  <section id="bibliothecaire" class="about">
+    <div class="wrap">
+      <div class="about-title">
+        <p class="eyebrow">Le bibliothécaire</p>
+        <h2>Qui range ces étagères&nbsp;?</h2>
+      </div>
+      <div class="about-body">
+        <p>Je m’appelle Raphaël, je suis étudiant en 2ᵉ année de BUT Informatique à Limoges. Entre Python, Java et JavaFX, SQL et Git, j’ai appris à construire des applications, seul, en binôme ou en équipe de quatre.</p>
+        <p><span class="todo">[Ce que vous cherchez : un stage, une alternance, une première mission…]</span></p>
+        <div class="tags">
+          <span>Python</span><span>Java / JavaFX</span><span>SQL / PostgreSQL</span><span>Git / GitHub</span>
+        </div>
+        <p class="small">Anglais C1 · Allemand (notions) · Badminton en compétition depuis 4 ans au Badminton Club Isle</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="emprunter" class="contact">
+    <div class="wrap">
+      <h2>Un prochain livre à écrire ensemble&nbsp;?</h2>
+      <div class="btn-row">
+        <a class="cta" href="mailto:raph20966@gmail.com">raph20966@gmail.com</a>
+        <a class="ghost" href="https://github.com/Dramys" rel="noopener">GitHub · Dramys</a>
+      </div>
+      <p class="copyright">© 2026 Raphaël Rouillon</p>
+    </div>
+  </section>
+</main>
+
+<script src="js/library.js"></script>
+</body>
+</html>
