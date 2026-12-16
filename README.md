@@ -28,6 +28,7 @@ Les polices (Fraunces et Inter) viennent de Google Fonts. Hors ligne, le site ut
 | `js/library.js` | La liste des livres (tableau `SHELVES`, en haut du fichier) |
 | `css/style.css` | Tout le style ; les couleurs sont dans `:root` |
 | `css/ambiance.css`, `js/ambiance.js` | Décor : lampes, arrière-plan flou, animations (à retirer des pages pour revenir au style sobre) |
+| `css/vie.css`, `js/vie.js` | Chat conseiller, fiche de prêt, livre qui s’ouvre, marque-page, navigation aux flèches |
 | `assets/` | Images des pages projet |
 
 ## Ajouter un livre
