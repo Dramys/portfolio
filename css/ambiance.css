@@ -1,0 +1,84 @@
+/* ===== Ambiance : lampes, profondeur de champ, animations =====
+   Tout est décoratif : le flou ne porte que sur l'arrière-plan,
+   et rien ici n'intercepte les clics (sauf les lampes, qui sont des interrupteurs). */
+
+/* ----- Profondeur de champ ----- */
+.depth{position:fixed;inset:0;z-index:-1;overflow:hidden;pointer-events:none}
+.depth-far{position:absolute;inset:-40px;transform:translate3d(calc(var(--px,0) * -14px),calc(var(--py,0) * -10px),0);transition:transform .6s ease-out}
+.far-case{position:absolute;top:0;bottom:0;width:max(220px,20vw);display:flex;flex-direction:column;justify-content:space-around;filter:blur(7px);opacity:.3}
+.far-case.left{left:-6vw}
+.far-case.right{right:-4vw}
+.far-shelf{display:flex;align-items:flex-end;gap:4px;height:150px;border-bottom:12px solid #4a3319;overflow:hidden}
+.far-shelf i{flex:none;display:block;border-radius:2px}
+.bokeh{position:absolute;border-radius:50%;background:radial-gradient(circle,rgba(255,214,132,.55),rgba(255,214,132,0) 70%);filter:blur(3px);animation:drift var(--t,18s) ease-in-out var(--d,0s) infinite alternate}
+@keyframes drift{from{transform:translate3d(0,0,0);opacity:.15}to{transform:translate3d(24px,-60px,0);opacity:.7}}
+
+/* ----- Lumière qui suit le pointeur ----- */
+.lantern{position:fixed;left:0;top:0;width:520px;height:520px;margin:-260px 0 0 -260px;border-radius:50%;pointer-events:none;z-index:5;background:radial-gradient(circle,rgba(255,205,120,.09),rgba(255,205,120,0) 65%);mix-blend-mode:screen;opacity:0;transition:opacity .4s ease}
+.lantern.on{opacity:1}
+
+/* ----- Suspensions ----- */
+.hero{position:relative}
+.lamps{position:absolute;right:40px;top:-108px;display:flex;gap:44px;align-items:flex-start}
+.lamp{position:relative;width:96px;padding:0;border:0;background:none;cursor:pointer;transform-origin:50% 0;animation:sway 7s ease-in-out infinite alternate}
+.lamp:nth-child(2){animation-duration:8.5s;animation-delay:-3s}
+.lamp:nth-child(3){animation-duration:6.2s;animation-delay:-5s}
+@keyframes sway{from{transform:rotate(-2.2deg)}to{transform:rotate(2.2deg)}}
+.lamp-cord{display:block;width:2px;height:var(--cord,150px);margin:0 auto;background:#5d5340}
+.lamp-shade{display:block;position:relative;width:96px;height:48px;border-radius:48px 48px 6px 6px;background:linear-gradient(100deg,#e3c77a,#c9a24b 40%,#6d521f);box-shadow:inset 0 -5px 0 rgba(0,0,0,.25)}
+.lamp-bulb{display:block;width:30px;height:15px;margin:0 auto;border-radius:0 0 15px 15px;background:#fff1c4;box-shadow:0 0 18px 8px rgba(255,214,132,.75),0 0 60px 26px rgba(255,190,90,.3);transition:background .35s,box-shadow .35s}
+.lamp-beam{position:absolute;left:50%;top:calc(var(--cord,150px) + 56px);width:260px;height:300px;margin-left:-130px;pointer-events:none;background:linear-gradient(180deg,rgba(255,214,132,.22),rgba(255,214,132,0));clip-path:polygon(43% 0,57% 0,100% 100%,0 100%);filter:blur(8px);transition:opacity .35s}
+.lamp:hover,.lamp:focus-visible{animation-play-state:paused}
+.lamp:hover .lamp-shade{filter:brightness(1.12)}
+.lamp[aria-pressed="false"] .lamp-bulb{background:#5d5340;box-shadow:none}
+.lamp[aria-pressed="false"] .lamp-beam{opacity:0}
+.hero h1,.hero .lede,.hero .eyebrow,.filters{position:relative}
+
+/* ----- Éclairage des étagères ----- */
+.shelf-rail{background:radial-gradient(ellipse 70% 75% at 30% 0,rgba(255,205,120,var(--glow,.2)),rgba(255,205,120,0) 70%),linear-gradient(180deg,rgba(0,0,0,.38),rgba(0,0,0,.10))}
+body.lights-off{--glow:0}
+body.lights-off .lantern{opacity:0}
+
+/* ----- Animations ----- */
+.shelf-books .book{animation:shelve .6s cubic-bezier(.2,.8,.3,1.2) calc(var(--i,0) * 55ms) backwards}
+@keyframes shelve{from{translate:0 -36px;opacity:0}}
+.book{transition:transform .3s cubic-bezier(.2,.8,.3,1.4),opacity .25s ease,filter .25s ease,box-shadow .25s ease}
+.book:hover{filter:brightness(1.14)}
+.book.is-selected{box-shadow:inset 4px 0 5px -3px rgba(255,255,255,.18),inset -6px 0 8px -4px rgba(0,0,0,.45),0 0 22px rgba(255,205,120,.45)}
+.cover.flip{animation:flip .55s ease-out}
+@keyframes flip{from{transform:perspective(700px) rotateY(-70deg) rotate(-2deg);opacity:.2}}
+.hero > :not(.lamps){animation:rise .7s ease-out backwards}
+.hero h1{animation-delay:.08s}
+.hero .lede{animation-delay:.16s}
+.hero .filters{animation-delay:.24s}
+@keyframes rise{from{translate:0 18px;opacity:0}}
+.spread{animation:open .8s ease-out backwards}
+@keyframes open{from{transform:perspective(1600px) rotateX(9deg) scale(.96);opacity:0}}
+.desk{background:radial-gradient(ellipse 55% 60% at 50% 0,rgba(255,205,120,.22),rgba(255,205,120,0) 70%),linear-gradient(180deg,#2a1d12,#3b2916)}
+.cta,.ghost,.chip{transition:translate .2s ease,background-color .2s,border-color .2s,color .2s}
+.cta:hover,.ghost:hover,.chip:hover{translate:0 -2px}
+
+/* ----- Petits écrans ----- */
+@media (max-width:1100px){
+  .lamps .lamp:nth-child(1){display:none}
+}
+@media (max-width:900px){
+  .lamps{right:12px;top:-92px;gap:0;zoom:.55}
+  .lamps .lamp:not(:last-child){display:none}
+  .lamp{--cord:70px !important}
+  .lamp-beam{display:none}
+  .far-case{opacity:.18}
+}
+
+/* ----- Confort : animations réduites si le système le demande ----- */
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{animation:none !important;transition:none !important}
+  .depth-far{transform:none}
+}
+@media print{.depth,.lantern,.lamps{display:none}}
+
+/* La navigation reste devant les fils ; seuls l'abat-jour et l'ampoule sont cliquables. */
+.site-header{position:relative;z-index:2}
+.lamps,.lamp{pointer-events:none}
+.lamp-shade,.lamp-bulb{pointer-events:auto}
